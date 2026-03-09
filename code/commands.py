@@ -57,52 +57,31 @@ class Exe:
 				#fullName[0] == name
 				#fullName[1] == extension
 				
-			print("")
+			lang = next((obj for obj in languages if obj.extension == fullName[1]), None)
 				
 			if len(msg) == 1:
-				match fullName[1]:
-					case ".py":
-						Python.exe(fullName, path)
-									
-					case ".java":
-						Java.exe(fullName, path)
-								
-					case ".cpp":
-						Cpp.exe(fullName, path)
-						
-					case _:
-						raise ValueError("\nError: '" + fullName[1] + "' is not a supported extension\n")
+				if lang != None:
+					lang.exe(fullName, path)
+				else:
+					raise ValueError("\nError: '" + fullName[1] + "' is not a supported extension\n")
+
 			else:
 				match msg[1]:
 					case "loop":
-						match fullName[1]:
-							case ".py":
-								while len(input("Press ENTER to execute: ")) == 0:
-									Python.exe(fullName, path)
-									
-							case ".java":
-								while len(input("Press ENTER to execute: ")) == 0:
-									Java.exe(fullName, path)
-								
-							case ".cpp":
-								while len(input("Press ENTER to execute: ")) == 0:
-									Cpp.exe(fullName, path)
+						print("")
 						
-							case _:
-								raise ValueError("\nError: '" + fullName[1] + "' is not a supported extension\n")
+						if lang != None:
+							while len(input("Press ENTER to execute: ")) == 0:
+								lang.exe(fullName, path)
+						else:
+							raise ValueError("\nError: '" + fullName[1] + "' is not a supported extension\n")
+								
 					case "dev":
-						match fullName[1]:
-							case ".py":
-								Python.dev(Python(), fullName, path)
-									
-							case ".java":
-								Java.dev(Java(), fullName, path)
+						if lang != None:
+							lang.dev(lang, fullName, path)
+						else:
+							raise ValueError("\nError: '" + fullName[1] + "' is not a supported extension\n")
 								
-							case ".cpp":
-								Cpp.dev(Cpp(), fullName, path)
-						
-							case _:
-								raise ValueError("\nError: '" + fullName[1] + "' is not a supported extension\n")
 					case _:
 						raise ValueError("\nError: the option '" + msg[1] + "' doesn't exist\n")
 						
@@ -129,7 +108,7 @@ class Help:
 			command = next((obj for obj in commands if obj.activate == msg[1]), None)
 				
 			if command == None:
-				print("The command '" + msg[1] + "' doesn't exist\n")
+				print("\nThe command '" + msg[1] + "' doesn't exist\n")
 			else:
 				print(command.name + ": " + command.syntax + "\n")
 		
